@@ -1,0 +1,38 @@
+#include <iostream>
+#include <stack>
+#include <string>
+#include <vector>
+using namespace std;
+
+class Solution {
+public:
+    int evalRPN(vector<string>& tokens) {
+        stack<int> st;
+
+        for (const string& token : tokens) {
+            if(token == "+" || token == "-" || token == "*" || token == "/"){
+                int a = st.top();
+                st.pop();
+                int b = st.top();
+                st.pop();
+                if(token == "+"){
+                    st.push(a+b);
+                }
+                else if(token == "-"){
+                    st.push(b-a);
+                }
+                else if(token == "*"){
+                    st.push(a*b);
+                }
+                else{
+                    st.push(b/a);
+                }
+            }
+            else{
+                st.push(stoi(token)); //string to integer conversion is ideal here
+            }
+        }
+
+        return st.top();
+    }
+};
