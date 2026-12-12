@@ -13,19 +13,19 @@ public:
         int best = 0;
 
         for (int i = 0; i < n; ++i) {
-            while(!st.empty() && heights[i] < heights[st.top()]){
-                int height = heights[st.top()]; //
+            while(!st.empty() && heights[i] < heights[st.top()]){ //if top is greater, than the next index has a smaller height
+                int height = heights[st.top()]; 
                 st.pop();
-                int width;
+                int width; 
                 if(st.empty()){
                     width = i;
                 }
                 else{
-                    width = i - st.top() - 1;
+                    width = i - st.top() - 1; 
                 }
-                best = max(best, height*width);
+                best = max(best, height*width); 
             }
-            st.push(i);
+            st.push(i); 
         }
         return best;
     }
